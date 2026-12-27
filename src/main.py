@@ -3,7 +3,7 @@ import os
 from dotenv import load_dotenv
 import streamlit as st
 from langchain_chroma import Chroma
-from langchain_groq import ChatGroq
+from langchain_openai import ChatOpenAI
 from langchain.chains import ConversationalRetrievalChain
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain.memory import ConversationBufferMemory
@@ -41,7 +41,7 @@ def setup_chain(selected_chapter, selected_subject):
         vector_db_path = get_vector_db_path(selected_chapter, selected_subject)
         embeddings = get_embeddings()
         vectorstore = Chroma(persist_directory=vector_db_path, embedding_function=embeddings)
-        llm = ChatGroq(model="llama-3.1-8b-instant", temperature=0)
+        llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
         memory = ConversationBufferMemory(llm=llm, output_key='answer', memory_key='chat_history', return_messages=True)
         chain = ConversationalRetrievalChain.from_llm(
             llm=llm,
